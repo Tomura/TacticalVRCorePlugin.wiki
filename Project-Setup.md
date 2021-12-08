@@ -1,3 +1,8 @@
+# Dependencies
+This plugin depends on the following other Plugins:
+[VR Expansion Plugin (MordenTral)](https://github.com/mordentral/VRExpansionPlugin) (MIT Licence)
+[ForceTubeVR-Unreal-Engine-Plugin (ProTubeVR)](https://github.com/ProTubeVR/ForceTubeVR-Unreal-Engine-Plugin) (unknown)
+
 # Configs
 The plugin needs a couple of Collision Profiles and Object/Trace Channels to work.
 It's best to do this on a new project. Otherwise reassign the #defines within TacticalTraceChannels.h and TacticalCollisionProfiles.h to the correct ones and re-compile.
