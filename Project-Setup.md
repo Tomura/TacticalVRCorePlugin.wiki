@@ -1,7 +1,7 @@
 # Dependencies
 This plugin depends on the following other Plugins:
-[VR Expansion Plugin (MordenTral)](https://github.com/mordentral/VRExpansionPlugin) (MIT Licence)
-[ForceTubeVR-Unreal-Engine-Plugin (ProTubeVR)](https://github.com/ProTubeVR/ForceTubeVR-Unreal-Engine-Plugin) (unknown)
+* [VR Expansion Plugin (MordenTral)](https://github.com/mordentral/VRExpansionPlugin) (MIT Licence)
+* [ForceTubeVR-Unreal-Engine-Plugin (ProTubeVR)](https://github.com/ProTubeVR/ForceTubeVR-Unreal-Engine-Plugin) (unknown)
 
 # Configs
 The plugin needs a couple of Collision Profiles and Object/Trace Channels to work.
