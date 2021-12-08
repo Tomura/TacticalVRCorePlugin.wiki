@@ -1,9 +1,12 @@
 # Configs
 The plugin needs a couple of Collision Profiles and Object/Trace Channels to work.
+It's best to do this on a new project. Otherwise reassign the #defines within TacticalTraceChannels.h and TacticalCollisionProfiles.h to the correct ones and re-compile.
 
-DefaultEngine.ini
-`
+### DefaultEngine.ini
+
+```
 [/Script/Engine.CollisionProfile]
+# ... whatever is in your Collision Profiles
 +Profiles=(Name="Weapon",CollisionEnabled=QueryAndPhysics,bCanModify=True,ObjectTypeName="Weapon",CustomResponses=((Channel="Pawn",Response=ECR_Ignore),(Channel="Camera",Response=ECR_Ignore)),HelpMessage="Needs description")
 +Profiles=(Name="MagInsert",CollisionEnabled=QueryOnly,bCanModify=True,ObjectTypeName="MagazineInsert",CustomResponses=((Channel="WorldStatic",Response=ECR_Ignore),(Channel="WorldDynamic",Response=ECR_Ignore),(Channel="Pawn",Response=ECR_Ignore),(Channel="Visibility",Response=ECR_Ignore),(Channel="Camera",Response=ECR_Ignore),(Channel="PhysicsBody",Response=ECR_Ignore),(Channel="Vehicle",Response=ECR_Ignore),(Channel="Destructible",Response=ECR_Ignore),(Channel="VRTraceChannel",Response=ECR_Ignore),(Channel="WeaponTrace",Response=ECR_Ignore),(Channel="MagazineInsert",Response=ECR_Overlap),(Channel="Weapon",Response=ECR_Ignore)),HelpMessage="Needs description")
 +Profiles=(Name="Widget",CollisionEnabled=QueryOnly,bCanModify=True,ObjectTypeName="Widget",CustomResponses=((Channel="WorldStatic",Response=ECR_Ignore),(Channel="WorldDynamic",Response=ECR_Ignore),(Channel="Pawn",Response=ECR_Ignore),(Channel="Visibility",Response=ECR_Ignore),(Channel="Camera",Response=ECR_Ignore),(Channel="PhysicsBody",Response=ECR_Ignore),(Channel="Vehicle",Response=ECR_Ignore),(Channel="Destructible",Response=ECR_Ignore),(Channel="VRTraceChannel",Response=ECR_Ignore),(Channel="Widget",Response=ECR_Overlap),(Channel="WeaponTrace",Response=ECR_Ignore),(Channel="Weapon",Response=ECR_Ignore),(Channel="WidgetTrace")),HelpMessage="Needs description")
@@ -22,4 +25,4 @@ DefaultEngine.ini
 +DefaultChannelResponses=(Channel=ECC_GameTraceChannel7,DefaultResponse=ECR_Block,bTraceType=False,bStaticObject=False,Name="Weapon")
 +DefaultChannelResponses=(Channel=ECC_GameTraceChannel8,DefaultResponse=ECR_Ignore,bTraceType=True,bStaticObject=False,Name="WidgetTrace")
 +DefaultChannelResponses=(Channel=ECC_GameTraceChannel9,DefaultResponse=ECR_Ignore,bTraceType=False,bStaticObject=False,Name="InteractVolume")
-`
+```
