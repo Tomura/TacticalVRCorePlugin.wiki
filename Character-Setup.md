@@ -1,0 +1,1 @@
+In order to use the projects functionality you need to create a Character Class
