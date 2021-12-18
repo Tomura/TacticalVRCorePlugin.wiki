@@ -1,20 +1,22 @@
-In order to use the projects functionality you need to create a Character Class
+In order to use the projects functionality you need to create a Character Class that inherits from **TVRCharacter**. 
+If you'd like to use the already implemented actions, override the SetupPlayerInputComponent method and bind inputs accordingly. Here is a C++ example how it is setup in my case.
+
 
 '''
 void ATacticalVRCharacter::SetupPlayerInputComponent(class UInputComponent* PlayerInputComponent)
 {
-	Super::SetupPlayerInputComponent(PlayerInputComponent);
+    Super::SetupPlayerInputComponent(PlayerInputComponent);
 
-	PlayerInputComponent->BindAxis(FName("ContinuousTurn_X"), this, &ATacticalVRCharacter::OnAxisTurnX);
+    PlayerInputComponent->BindAxis(FName("ContinuousTurn_X"), this, &ATacticalVRCharacter::OnAxisTurnX);
 	
-	PlayerInputComponent->BindAxis(FName("Move_Y"), this, &ATacticalVRCharacter::OnAxisMoveY);
-	PlayerInputComponent->BindAxis(FName("Move_X"), this, &ATacticalVRCharacter::OnAxisMoveX);
+    PlayerInputComponent->BindAxis(FName("Move_Y"), this, &ATacticalVRCharacter::OnAxisMoveY);
+    PlayerInputComponent->BindAxis(FName("Move_X"), this, &ATacticalVRCharacter::OnAxisMoveX);
 	
-	PlayerInputComponent->BindAxis(FName("TriggerAxis_R"), this, &ATacticalVRCharacter::OnTriggerAxisR);
-	PlayerInputComponent->BindAxis(FName("TriggerAxis_L"), this, &ATacticalVRCharacter::OnTriggerAxisL);
+    PlayerInputComponent->BindAxis(FName("TriggerAxis_R"), this, &ATacticalVRCharacter::OnTriggerAxisR);
+    PlayerInputComponent->BindAxis(FName("TriggerAxis_L"), this, &ATacticalVRCharacter::OnTriggerAxisL);
 	
-	PlayerInputComponent->BindAction(FName("MagRelease_R"), EInputEvent::IE_Pressed, this, &ATacticalVRCharacter::OnMagReleasePressed_Right);
-	PlayerInputComponent->BindAction(FName("MagRelease_R"), EInputEvent::IE_Released, this, &ATacticalVRCharacter::OnMagReleaseReleased_Right);
+    PlayerInputComponent->BindAction(FName("MagRelease_R"), EInputEvent::IE_Pressed, this, &ATacticalVRCharacter::OnMagReleasePressed_Right);
+    PlayerInputComponent->BindAction(FName("MagRelease_R"), EInputEvent::IE_Released, this, &ATacticalVRCharacter::OnMagReleaseReleased_Right);
     PlayerInputComponent->BindAction(FName("MagRelease_L"), EInputEvent::IE_Pressed, this, &ATacticalVRCharacter::OnMagReleasePressed_Left);
     PlayerInputComponent->BindAction(FName("MagRelease_L"), EInputEvent::IE_Released, this, &ATacticalVRCharacter::OnMagReleaseReleased_Left);
     
@@ -42,3 +44,5 @@ void ATacticalVRCharacter::SetupPlayerInputComponent(class UInputComponent* Play
     PlayerInputComponent->BindAction(FName("TriggerTouch_L"), EInputEvent::IE_Released, this, &ATacticalVRCharacter::OnTriggerReleaseLeft);	
 }
 '''
+
+All the referenced functions are also exposed to blueprint, so you can also do it in your own character blueprint that inherits from **TVRCharacter**.
