@@ -46,3 +46,4 @@ void ATacticalVRCharacter::SetupPlayerInputComponent(class UInputComponent* Play
 ````
 
 All the referenced functions are also exposed to blueprint, so you can also do it in your own character blueprint that inherits from **TVRCharacter**.
+[[https://github.com/Tomura/TacticalVRCorePlugin/wiki/img/playerinputsetup.jpg]]
