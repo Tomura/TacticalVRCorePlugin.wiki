@@ -41,7 +41,7 @@ void ATacticalVRCharacter::SetupPlayerInputComponent(class UInputComponent* Play
     PlayerInputComponent->BindAction(FName("TriggerTouch_R"), EInputEvent::IE_Pressed, this, &ATacticalVRCharacter::OnTriggerTouchRight);
     PlayerInputComponent->BindAction(FName("TriggerTouch_L"), EInputEvent::IE_Pressed, this, &ATacticalVRCharacter::OnTriggerTouchLeft);
     PlayerInputComponent->BindAction(FName("TriggerTouch_R"), EInputEvent::IE_Released, this, &ATacticalVRCharacter::OnTriggerReleaseRight);
-    PlayerInputComponent->BindAction(FName("TriggerTouch_L"), EInputEvent::IE_Released, this, &ATacticalVRCharacter::OnTriggerReleaseLeft);	
+    PlayerInputComponent->BindAction(FName("TriggerTouch_L"), EInputEvent::IE_Released, this, &ATacticalVRCharacter::OnTriggerReleaseLeft);
 }
 
 '''
