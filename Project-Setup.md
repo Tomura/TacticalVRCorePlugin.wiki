@@ -33,3 +33,6 @@ It's best to do this on a new project. Otherwise reassign the #defines within Ta
 +DefaultChannelResponses=(Channel=ECC_GameTraceChannel8,DefaultResponse=ECR_Ignore,bTraceType=True,bStaticObject=False,Name="WidgetTrace")
 +DefaultChannelResponses=(Channel=ECC_GameTraceChannel9,DefaultResponse=ECR_Ignore,bTraceType=False,bStaticObject=False,Name="InteractVolume")
 ```
+
+Do any config you need for a VR project (Instanced Stereo, Forward Shading, disabling rendering features, etc.
+With this you should be ready to go.
