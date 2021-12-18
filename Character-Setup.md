@@ -1,1 +1,44 @@
 In order to use the projects functionality you need to create a Character Class
+
+'''
+void ATacticalVRCharacter::SetupPlayerInputComponent(class UInputComponent* PlayerInputComponent)
+{
+	Super::SetupPlayerInputComponent(PlayerInputComponent);
+
+	PlayerInputComponent->BindAxis(FName("ContinuousTurn_X"), this, &ATacticalVRCharacter::OnAxisTurnX);
+	
+	PlayerInputComponent->BindAxis(FName("Move_Y"), this, &ATacticalVRCharacter::OnAxisMoveY);
+	PlayerInputComponent->BindAxis(FName("Move_X"), this, &ATacticalVRCharacter::OnAxisMoveX);
+	
+	PlayerInputComponent->BindAxis(FName("TriggerAxis_R"), this, &ATacticalVRCharacter::OnTriggerAxisR);
+	PlayerInputComponent->BindAxis(FName("TriggerAxis_L"), this, &ATacticalVRCharacter::OnTriggerAxisL);
+	
+	PlayerInputComponent->BindAction(FName("MagRelease_R"), EInputEvent::IE_Pressed, this, &ATacticalVRCharacter::OnMagReleasePressed_Right);
+	PlayerInputComponent->BindAction(FName("MagRelease_R"), EInputEvent::IE_Released, this, &ATacticalVRCharacter::OnMagReleaseReleased_Right);
+    PlayerInputComponent->BindAction(FName("MagRelease_L"), EInputEvent::IE_Pressed, this, &ATacticalVRCharacter::OnMagReleasePressed_Left);
+    PlayerInputComponent->BindAction(FName("MagRelease_L"), EInputEvent::IE_Released, this, &ATacticalVRCharacter::OnMagReleaseReleased_Left);
+    
+    PlayerInputComponent->BindAction(FName("BoltRelease_R"), EInputEvent::IE_Pressed, this, &ATacticalVRCharacter::OnBoltReleasePressed_Right);
+    PlayerInputComponent->BindAction(FName("BoltRelease_R"), EInputEvent::IE_Released, this, &ATacticalVRCharacter::OnBoltReleaseReleased_Right);
+    PlayerInputComponent->BindAction(FName("BoltRelease_L"), EInputEvent::IE_Pressed, this, &ATacticalVRCharacter::OnBoltReleasePressed_Left);
+    PlayerInputComponent->BindAction(FName("BoltRelease_L"), EInputEvent::IE_Released, this, &ATacticalVRCharacter::OnBoltReleaseReleased_Left);
+    
+    PlayerInputComponent->BindAction(FName("CycleFireMode_R"), EInputEvent::IE_Pressed, this, &ATacticalVRCharacter::OnCycleFireMode_Right);
+    PlayerInputComponent->BindAction(FName("CycleFireMode_L"), EInputEvent::IE_Pressed, this, &ATacticalVRCharacter::OnCycleFireMode_Left);
+    
+    PlayerInputComponent->BindAction(FName("UseOrGrabSmall_L"), EInputEvent::IE_Pressed, this, &ATacticalVRCharacter::OnUseOrGrabSmallLeft);
+    PlayerInputComponent->BindAction(FName("UseOrGrabSmall_R"), EInputEvent::IE_Pressed, this, &ATacticalVRCharacter::OnUseOrGrabSmallRight);
+    PlayerInputComponent->BindAction(FName("UseOrGrabSmall_L"), EInputEvent::IE_Released, this, &ATacticalVRCharacter::OnStopUseOrGrabSmallLeft);
+    PlayerInputComponent->BindAction(FName("UseOrGrabSmall_R"), EInputEvent::IE_Released, this, &ATacticalVRCharacter::OnStopUseOrGrabSmallRight);
+    
+    PlayerInputComponent->BindAction(FName("GrabLarge_L"), EInputEvent::IE_Pressed, this, &ATacticalVRCharacter::OnGrabLargeLeft);
+    PlayerInputComponent->BindAction(FName("GrabLarge_R"), EInputEvent::IE_Pressed, this, &ATacticalVRCharacter::OnGrabLargeRight);
+    PlayerInputComponent->BindAction(FName("GrabLarge_L"), EInputEvent::IE_Released, this, &ATacticalVRCharacter::OnStopGrabLargeLeft);
+    PlayerInputComponent->BindAction(FName("GrabLarge_R"), EInputEvent::IE_Released, this, &ATacticalVRCharacter::OnStopGrabLargeRight);
+	
+    PlayerInputComponent->BindAction(FName("TriggerTouch_R"), EInputEvent::IE_Pressed, this, &ATacticalVRCharacter::OnTriggerTouchRight);
+    PlayerInputComponent->BindAction(FName("TriggerTouch_L"), EInputEvent::IE_Pressed, this, &ATacticalVRCharacter::OnTriggerTouchLeft);
+    PlayerInputComponent->BindAction(FName("TriggerTouch_R"), EInputEvent::IE_Released, this, &ATacticalVRCharacter::OnTriggerReleaseRight);
+    PlayerInputComponent->BindAction(FName("TriggerTouch_L"), EInputEvent::IE_Released, this, &ATacticalVRCharacter::OnTriggerReleaseLeft);	
+}
+'''
