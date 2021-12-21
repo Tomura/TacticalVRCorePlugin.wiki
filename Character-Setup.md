@@ -1,3 +1,7 @@
+# Preface
+In general as long as your character inherits from TVRCharacter you are safe. So you are free to do your own implementations of gripping, routing inputs to what ever is gripped, etc. The important part is the your gripping logic conforms to the way VRExpansion intends you to do it, so that grip events are triggered, and that grip information is valid.
+
+# Input Actions
 In order to use the projects functionality you need to create a Character Class that inherits from **TVRCharacter**. 
 If you'd like to use the already implemented actions, override the SetupPlayerInputComponent method and bind inputs accordingly. Here is a C++ example how it is setup in my case.
 
