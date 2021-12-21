@@ -33,6 +33,7 @@ Handles Pooling and Spawning Cartridges from the Pool. Without this component Ca
 
 ## Trigger Component
 Trigger logic, that can be configured, when it actually fires. At the moment it is not tied to any config file, but will be, so that a user can adjust it to their liking.
+It also offers the option to add a second firing stage.
 
 ## Firing Component
 Component that marks the location where gunfire originates from and handles all firing logic. Some properties will be taken from the loaded Cartridge like for example if the Cartridge fires Buckshot or a Slug, etc. Buckshot logic is optimized to only fire a limited amount of bucks (3 by default) in one frame, and will continue every frame until all pending bucks are fired.
