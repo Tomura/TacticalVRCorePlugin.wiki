@@ -4,7 +4,8 @@ In general as long as your character inherits from TVRCharacter you are safe. So
 # Using Sample impelementations of Input Actions
 In order to use the projects functionality you need to create a Character Class that inherits from **TVRCharacter**. 
 If you'd like to use the already implemented actions, override the SetupPlayerInputComponent method and bind inputs accordingly. Here is a C++ example how it is setup in my case.
-This API is intended to stay and you will benefit from any improvements like multiplayer support down the line if you keep using it.
+
+*This API is intended to stay and you will benefit from any improvements like multiplayer support down the line if you keep using it.*
 
 
 ````
