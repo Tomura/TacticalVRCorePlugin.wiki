@@ -1,5 +1,12 @@
-# Basics
+# General
 A gun is a Gripable Static Mesh, with extended functionality to either implement logic for the gun itself or provides a default interface to additional components that make up a gun, such as a Charging Handle, Slide, Ejection Port, Magwells, etc.
+The default implementation of ATVRGunBase assumes contains only the bare minimum components, but will automatically detect other components on BeginPlay and assign events and variables to it. During this it has some assumptions:
+* There is only up to one Charging Handle
+* There is only up to one Ejection Port
+* There is only up to one Magazine Interface
+* There is only up to one Trigger (already defined)
+* There is only up to one Firing Component (already defined)
+* There is only up to one Skeletal Mesh for Movable parts with an animation blueprint of type UTVRAnimBlueprintGun. (It is possible to add other skeletal meshes, but you need to manually attach any logic to them) 
 
 # Components
 todo add links
@@ -38,3 +45,4 @@ It also offers the option to add a second firing stage.
 ## Firing Component
 Component that marks the location where gunfire originates from and handles all firing logic. Some properties will be taken from the loaded Cartridge like for example if the Cartridge fires Buckshot or a Slug, etc. Buckshot logic is optimized to only fire a limited amount of bucks (3 by default) in one frame, and will continue every frame until all pending bucks are fired.
 If a bullet logic is added, it will also Pool the bullet actors.
+This actor will be fed a cartridge (only reference to the cartridge class) and thus stores the loaded cartridge and takes it's information for firing.
